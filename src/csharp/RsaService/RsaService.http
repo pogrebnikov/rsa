@@ -1,0 +1,42 @@
+@RsaService_HostAddress = http://localhost:5010
+
+### Swagger UI
+GET {{RsaService_HostAddress}}/swagger/index.html
+Accept: text/html
+
+###
+
+### Generate an RSA key pair
+POST {{RsaService_HostAddress}}/api/v1/rsa/keys
+Content-Type: application/json
+Accept: application/json
+
+{
+  "keySizeBits": 2048
+}
+
+###
+
+### Encrypt data
+POST {{RsaService_HostAddress}}/api/v1/rsa/cipher/encrypt
+Content-Type: application/json
+Accept: application/json
+
+{
+  "plaintext": "SGVsbG8sIFJTQSE=",
+  "publicKey": "-----BEGIN PUBLIC KEY-----\n...\n-----END PUBLIC KEY-----"
+}
+
+###
+
+### Decrypt data
+POST {{RsaService_HostAddress}}/api/v1/rsa/cipher/decrypt
+Content-Type: application/json
+Accept: application/json
+
+{
+  "ciphertext": "ciphertext-base64",
+  "privateKey": "-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----"
+}
+
+###

@@ -15,10 +15,14 @@ Each language lives in its own directory under `src/`:
 
 | Language | Location | Status |
 | --- | --- | --- |
-| C# | [`src/csharp/`](src/csharp/) | Starter directory |
+| C# | [`src/csharp/`](src/csharp/) | [ASP.NET Core REST API](src/csharp/README.md) (stub endpoints) |
 
 New implementations should include their own build/test instructions and be
 added to this table. The table reflects the current tree.
+
+The C# service targets .NET 11 and documents its three RSA endpoints with
+Swagger. Start the service with the [C# service instructions](src/csharp/README.md)
+to open the Swagger UI at `http://localhost:5009/swagger`.
 
 ## How RSA works
 
@@ -50,6 +54,10 @@ here only to explain the mathematics and is not secure in practice.
 ├── README.md
 └── src/
     └── csharp/
+        ├── README.md
+        ├── RsaService.slnx
+        ├── RsaService/
+        └── RsaService.Tests/
 ```
 
 Language directories own their source code, tests, and language-specific

@@ -1,0 +1,4 @@
+<Solution>
+    <Project Path="RsaService/RsaService.csproj"/>
+    <Project Path="RsaService.Tests/RsaService.Tests.csproj"/>
+</Solution>

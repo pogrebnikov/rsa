@@ -1,0 +1,15 @@
+# .NET build artifacts
+**/bin/
+**/obj/
+**/TestResults/
+
+# IDE and user-specific files
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+
+# NuGet artifacts
+packages/
+*.nupkg

@@ -2,6 +2,7 @@
 **/bin/
 **/obj/
 **/TestResults/
+**/BenchmarkDotNet.Artifacts/
 
 # IDE and user-specific files
 .vs/

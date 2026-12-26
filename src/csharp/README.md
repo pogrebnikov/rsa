@@ -50,11 +50,34 @@ dotnet test src/csharp/RsaService.slnx
 The test project verifies that each endpoint is mapped, returns the expected
 `501` response, and appears in the generated Swagger document.
 
+## Benchmarks
+
+The `RsaService.Benchmarks` console project uses
+[BenchmarkDotNet](https://benchmarkdotnet.org/) to benchmark
+`BigInt.Multiplication` with 256-, 1024-, and 2048-bit operands. Run the
+benchmarks in Release configuration from the repository root:
+
+```powershell
+dotnet run --project src/csharp/RsaService.Benchmarks/RsaService.Benchmarks.csproj -c Release
+```
+
+BenchmarkDotNet `0.16.0-preview.2` is used because the latest stable release,
+`0.15.8`, does not recognize the `net11.0` runtime moniker. Upgrade to the
+stable `0.16.x` release once it is available.
+
+BenchmarkDotNet writes its reports to a `BenchmarkDotNet.Artifacts` directory
+in the current working directory. Close other CPU-intensive applications while
+the benchmarks run so that the measurements are not affected by unrelated load.
+
 ## Project layout
 
 ```text
 src/csharp/
 ├── RsaService.slnx
+├── RsaService.Benchmarks/
+│   ├── MultiplicationBenchmarks.cs
+│   ├── Program.cs
+│   └── RsaService.Benchmarks.csproj
 ├── RsaService/
 │   ├── Controllers/RsaController.cs
 │   ├── Contracts/RsaContracts.cs

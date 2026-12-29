@@ -40,6 +40,15 @@ The request and success-response models are available in Swagger as the
 intended contract. Field values are not processed until the endpoints are
 implemented.
 
+## BigInt arithmetic
+
+`RsaService/Arithmetic/BigInt.cs` implements unsigned arbitrary-precision
+integers using base-256 digits. Multiplication uses recursive Karatsuba
+multiplication and falls back to schoolbook multiplication for small operands.
+Squaring uses a dedicated Karatsuba squaring path and an optimized schoolbook
+base case that computes only the upper triangle of digit products. The tests
+under `RsaService.Tests/Arithmetic/` verify the arithmetic.
+
 ## Build and test
 
 ```powershell
@@ -79,12 +88,16 @@ src/csharp/
 │   ├── Program.cs
 │   └── RsaService.Benchmarks.csproj
 ├── RsaService/
+│   ├── Arithmetic/BigInt.cs
+│   ├── Arithmetic/CompareResult.cs
 │   ├── Controllers/RsaController.cs
 │   ├── Contracts/RsaContracts.cs
 │   ├── Program.cs
 │   └── RsaService.csproj
 └── RsaService.Tests/
-    └── RsaEndpointsTests.cs
+    ├── Arithmetic/
+    ├── RsaEndpointsTests.cs
+    └── TestHelper.cs
 ```
 
 The C# implementation uses Swashbuckle.AspNetCore for Swagger generation and

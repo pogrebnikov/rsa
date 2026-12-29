@@ -1,4 +1,5 @@
-﻿using NUnit.Framework;
+﻿using System.Text;
+using NUnit.Framework;
 using RsaService.Arithmetic;
 
 namespace RsaService.Tests.Arithmetic;
@@ -11,25 +12,30 @@ public class BigIntBruteForceTests
         var expectedNumbers = expectedBigInt.Numbers;
         var actualNumbers = actualBigInt.Numbers;
         Assert.AreEqual(expectedBigInt.Digit, actualBigInt.Digit,
-            "Разрядность чисел не совпадает\n" + GetMessage(expectedNumbers, actualNumbers, divisible, divisor));
+            "The byte depth of the numbers does not match" + Environment.NewLine + GetMessage(expectedNumbers, actualNumbers, divisible, divisor));
         for (var i = 0; i < expectedBigInt.Digit; ++i)
+        {
             if (expectedNumbers[i] != actualNumbers[i])
+            {
                 Assert.AreEqual(expectedNumbers[i], actualNumbers[i],
-                    "Ошибка в разряде :" + i + "\n" + GetMessage(expectedNumbers, actualNumbers, divisible, divisor));
+                    "Error in digit position number: " + i + Environment.NewLine + GetMessage(expectedNumbers, actualNumbers, divisible, divisor));
+            }
+        }
     }
 
     private static string GetMessage(IList<int> expectedNumber, IList<int> actualNumber, int divisible, int divisor)
     {
-        var message = divisible + " / " + divisor + "\n";
-        message += string.Format("\nExpectedNumber[{0}]: ", expectedNumber.Count);
-        for (var i = 0; i < expectedNumber.Count; ++i) message += expectedNumber[i] + ", ";
+        var message = new StringBuilder(divisible + " / " + divisor);
+        message.AppendLine($"ExpectedNumber[{expectedNumber.Count}]: ");
+        message.AppendLine(string.Join(", ", expectedNumber));
 
-        message += "\n";
-        message += string.Format("ActualNumber[{0}]: ", actualNumber.Count);
-        for (var i = 0; i < actualNumber.Count; ++i) message += actualNumber[i] + ", ";
+        message.AppendLine();
 
-        message += "\n";
-        return message;
+        message.AppendLine($"ActualNumber[{actualNumber.Count}]: ");
+        message.AppendLine(string.Join(", ", actualNumber));
+
+        message.AppendLine();
+        return message.ToString();
     }
 
     [Test]
@@ -46,7 +52,10 @@ public class BigIntBruteForceTests
                 CheckNumber(expected, actual, i, j);
             }
 
-            if (i % 100 == 0) Console.Out.WriteLine(i.ToString());
+            if (i % 100 == 0)
+            {
+                Console.Out.WriteLine(i.ToString());
+            }
         }
     }
 }

@@ -6,12 +6,12 @@ namespace RsaService.Benchmarks;
 [MemoryDiagnoser]
 public class MultiplicationBenchmarks
 {
-    private BigInt _operand256BitA = null!;
-    private BigInt _operand256BitB = null!;
     private BigInt _operand1024BitA = null!;
     private BigInt _operand1024BitB = null!;
     private BigInt _operand2048BitA = null!;
     private BigInt _operand2048BitB = null!;
+    private BigInt _operand256BitA = null!;
+    private BigInt _operand256BitB = null!;
 
     [GlobalSetup]
     public void GlobalSetup()
@@ -46,7 +46,9 @@ public class MultiplicationBenchmarks
     {
         var bytes = new int[byteCount];
         for (var i = 0; i < bytes.Length; i++)
+        {
             bytes[i] = (seed + i * 53) % 256;
+        }
 
         bytes[^1] = 255;
         return BigInt.FromBytes(bytes);

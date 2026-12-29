@@ -40,6 +40,12 @@ Use the existing conventions in the language directory. When starting a new
 implementation, favor clear names, small functions, and behavior that can be
 tested without network access.
 
+## Testing
+
+- Tests must be deterministic: do not use random number generators or
+  randomized inputs. Use fixed known vectors or fixed deterministic data.
+- Add tests only when they cover needed behavior or prevent a regression.
+
 ## Security
 
 - Treat all code here as educational, not production cryptography.

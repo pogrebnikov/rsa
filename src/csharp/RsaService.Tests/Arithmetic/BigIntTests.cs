@@ -18,7 +18,7 @@ public class BigIntTests
     [Test]
     public void FromBytes_EmptyInput_ThrowsArgumentException()
     {
-        Assert.Throws(typeof(ArgumentException), () => BigInt.FromBytes(new int[0]));
+        Assert.Throws(typeof(ArgumentException), () => BigInt.FromBytes(Array.Empty<int>()));
     }
 
     [Test]
